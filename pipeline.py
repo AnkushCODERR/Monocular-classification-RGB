@@ -31,7 +31,7 @@ def load_models():
 
     # YOLOv8 - object detection
     print("  [YOLOv8] Loading model...")
-    yolo = YOLO("yolov8n.pt")  # downloads automatically on first run
+    yolo = YOLO("yolov8m.pt")  # downloads automatically on first run
 
     # MiDaS - depth estimation
     print("  [MiDaS] Loading model...")
