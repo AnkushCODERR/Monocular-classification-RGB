@@ -21,6 +21,57 @@ from torchvision import models
 from PIL import Image
 import warnings
 warnings.filterwarnings("ignore")
+import cv2
+import os
+
+# import your functions
+# (ensure ye same file ya module me ho)
+# from your_file import load_models, process_image
+
+
+def main():
+    print("🚀 Starting Smart Depth Vision Pipeline...\n")
+
+    # ✅ FIXED LINE (5 variables)
+    yolo, midas, transform, device, cnn_model = load_models()
+
+    # 👉 image path yahan daal
+    img_path = "test.jpg"   # <-- apni image ka path dal
+
+    if not os.path.exists(img_path):
+        print(f"❌ Image not found: {img_path}")
+        return
+
+    # ✅ process image (cnn_model pass karna important hai)
+    result, stats = process_image(
+        img_path,
+        yolo,
+        midas,
+        transform,
+        device,
+        cnn_model=cnn_model
+    )
+
+    if result is None:
+        print("❌ Processing failed")
+        return
+
+    # 👉 output show
+    cv2.imshow("Result", result)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+    # 👉 optional save
+    cv2.imwrite("output.jpg", result)
+
+    # 👉 stats print
+    print("\n📊 Detection Stats:")
+    for s in stats:
+        print(s)
+
+
+if __name__ == "__main__":
+    main()
 
 
 # ─────────────────────────────────────────
