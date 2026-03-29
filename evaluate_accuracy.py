@@ -17,8 +17,7 @@ import torch
 from pathlib import Path
 from tqdm import tqdm
 import json
-from pipeline import load_models, estimate_depth, classify_2d_or_3d
-
+from pipeline_dav2 import load_models, estimate_depth, classify_2d_or_3d
 # ─────────────────────────────────────────────────────────
 #  PATHS — update if needed
 # ─────────────────────────────────────────────────────────
@@ -146,8 +145,7 @@ def main():
 
     # ── Load models ────────────────────────────────────────
     print("\n[Models] Loading YOLOv8 + MiDaS...")
-    yolo, midas, transform, device = load_models()
-
+    yolo, depth_model, processor, device = load_models()
     # ── Get image list ─────────────────────────────────────
     img_dir   = Path(NYU_IMAGES)
     img_files = sorted(img_dir.glob("*.png"))[:MAX_IMAGES]
@@ -192,7 +190,7 @@ def main():
             continue
 
         # Run our pipeline
-        depth_raw, _ = estimate_depth(img_bgr, midas, transform, device)
+        depth_raw, _ = estimate_depth(img_bgr, depth_model, processor, device)
         pred_label, std_val, confidence = predict_2d_or_3d(img_bgr, depth_raw)
 
         # Compare

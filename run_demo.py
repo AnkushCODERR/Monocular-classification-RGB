@@ -11,7 +11,7 @@ import time
 import numpy as np
 from pathlib import Path
 from tqdm import tqdm
-from pipeline import load_models, process_image
+from pipeline_std import load_models, process_image
 
 # ─────────────────────────────────────────────────────────
 #  CONFIGURATION — Update paths here if needed
@@ -19,7 +19,7 @@ from pipeline import load_models, process_image
 DATASET_PATH  = r"C:\Users\Ankush\Desktop\Btech\Capstone\rgbd-scenes-v2\imgs"
 OUTPUT_PATH   = r"C:\Users\Ankush\Desktop\Btech\Capstone\results"
 SCENES        = None   # None = all scenes, or set like ["scene_01","scene_02"]
-IMAGES_PER_SCENE = 10  # How many images to process per scene (keep low for demo speed)
+IMAGES_PER_SCENE = 887  # How many images to process per scene (keep low for demo speed)
 SHOW_LIVE     = False  # Set True to show each result live while processing
 
 

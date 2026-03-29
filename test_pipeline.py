@@ -8,7 +8,7 @@ Run: python test_pipeline.py
 
 import cv2
 from pathlib import Path
-from pipeline import load_models, process_image
+from pipeline_std import load_models, process_image
 
 DATASET_PATH = r"C:\Users\Ankush\Desktop\Btech\Capstone\rgbd-scenes-v2\imgs"
 TEST_SCENE   = "scene_01"

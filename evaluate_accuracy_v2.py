@@ -17,7 +17,7 @@ import torch
 from pathlib import Path
 from tqdm import tqdm
 import json
-from pipeline import load_models, estimate_depth, classify_2d_or_3d
+from pipeline_std import load_models, estimate_depth, classify_2d_or_3d
 
 # ─────────────────────────────────────────────────────────
 #  PATHS — update if needed
