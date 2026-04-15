@@ -1,0 +1,17 @@
+"""
+WINDOWS - ONE-LINE INSTALLATION
+Copy-paste this entire line into your PowerShell
+"""
+
+# If you're getting the site-packages error, use this:
+pip install --user torch transformers opencv-python pillow streamlit ultralytics numpy scipy matplotlib tqdm huggingface-hub
+
+# OR if that doesn't work, use this:
+python -m pip install --user torch transformers opencv-python pillow streamlit ultralytics numpy scipy matplotlib tqdm huggingface-hub
+
+# OR if you want GPU support (recommended for your RTX 4050):
+pip install --user torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+pip install --user transformers opencv-python pillow streamlit ultralytics numpy scipy matplotlib tqdm huggingface-hub
+
+# THEN verify it works:
+python -c "from transformers import CLIPModel; print('✓ Success!')"

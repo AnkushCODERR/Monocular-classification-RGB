@@ -1,5 +1,40 @@
-extracted/
-*.mat
-*.pth
-*.h5
+# Python
 __pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local tool caches
+.ultralytics/
+.streamlit/
+.pytest_cache/
+.mypy_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Dataset and large generated data
+extracted/
+results/
+
+# Local logs and temp files
+*.log
+*.tmp
+
+# Model weights and checkpoints
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.mat
+
+# Notebook checkpoints
+.ipynb_checkpoints/
